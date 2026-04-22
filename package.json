@@ -1,0 +1,16 @@
+{
+  "name": "tanstack-angular-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Side-by-side demo comparing TanStack Query for Angular with a hand-rolled signals service, backed by a tiny Express API.",
+  "scripts": {
+    "dev": "concurrently -n server,app -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix app start\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:app": "npm --prefix app start",
+    "build": "npm --prefix app run build",
+    "install:all": "npm install && npm --prefix server install && npm --prefix app install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
