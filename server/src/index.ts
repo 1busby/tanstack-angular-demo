@@ -1,6 +1,8 @@
 import express, { type Request, type Response } from 'express';
 import cors from 'cors';
-import { nanoid } from 'nanoid';
+import { randomBytes } from 'node:crypto';
+
+const genId = (size = 8) => randomBytes(size).toString('base64url').slice(0, size);
 
 type Contact = {
   id: string;
@@ -35,10 +37,10 @@ function shouldFail(req: Request): boolean {
 }
 
 const contacts: Contact[] = [
-  { id: nanoid(8), name: 'Ada Lovelace', email: 'ada@analytic.dev', phone: '555-0101' },
-  { id: nanoid(8), name: 'Alan Turing', email: 'alan@enigma.dev', phone: '555-0102' },
-  { id: nanoid(8), name: 'Grace Hopper', email: 'grace@cobol.dev', phone: '555-0103' },
-  { id: nanoid(8), name: 'Linus Torvalds', email: 'linus@kernel.dev', phone: '555-0104' },
+  { id: genId(8), name: 'Ada Lovelace', email: 'ada@analytic.dev', phone: '555-0101' },
+  { id: genId(8), name: 'Alan Turing', email: 'alan@enigma.dev', phone: '555-0102' },
+  { id: genId(8), name: 'Grace Hopper', email: 'grace@cobol.dev', phone: '555-0103' },
+  { id: genId(8), name: 'Linus Torvalds', email: 'linus@kernel.dev', phone: '555-0104' },
 ];
 
 const app = express();
@@ -62,7 +64,7 @@ app.post('/api/contacts', async (req: Request, res: Response) => {
   if (shouldFail(req)) {
     return res.status(500).json({ error: 'simulated failure' });
   }
-  const contact: Contact = { id: nanoid(8), name, email, phone };
+  const contact: Contact = { id: genId(8), name, email, phone };
   contacts.push(contact);
   res.status(201).json(contact);
 });
